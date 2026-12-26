@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePilot AI — Movie Booking Agent</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="currentColor" />
+            <circle cx="2.5" cy="12" r="2.2" fill="#0d101b" />
+            <circle cx="21.5" cy="12" r="2.2" fill="#0d101b" />
+            <path d="M10.2 9.2L15 12l-4.8 2.8V9.2z" fill="#0d101b" />
+          </svg>
+        </div>
+        <div>
+          <h1>CinePilot <span class="accent-tag">AI</span></h1>
+          <p class="subtitle">Chat &amp; Voice Movie Agent</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnDemoMode" class="pill-btn pill-teal" title="Open interactive Demo Cinema Sandbox to test end-to-end">
+          Demo
+        </button>
+        <button id="btnToggleTts" class="icon-btn" title="Toggle voice replies (Text-to-Speech)" aria-label="Toggle voice replies">
+          <svg id="iconTtsOn" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconTtsOff" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btnClearChat" class="icon-btn" title="Clear conversation" aria-label="Clear conversation">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+          </svg>
+        </button>
+        <button id="btnOpenSettings" class="icon-btn" title="Settings &amp; AI Provider" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Platform Switcher, Location/City Picker & GPS Bar -->
+    <section class="context-bar">
+      <div class="platform-tabs" id="platformTabs" role="tablist" aria-label="Booking platform">
+        <button class="platform-tab active" data-platform="bms">BMS</button>
+        <button class="platform-tab" data-platform="district">District</button>
+        <button class="platform-tab" data-platform="pvrinox">PVR</button>
+        <button class="platform-tab" data-platform="cinepolis">Cinepolis</button>
+        <button class="platform-tab" data-platform="demo">Demo</button>
+      </div>
+
+      <div class="location-picker-row">
+        <div class="city-select-wrap">
+          <span class="loc-dot" id="locDot" title="Location status"></span>
+          <select id="citySelect" class="city-select" aria-label="Select city / location"></select>
+        </div>
+        <button id="btnRefreshLocation" class="gps-btn" title="Use live GPS location for exact radius filtering">
+          GPS
+        </button>
+        <span class="safety-badge" title="Agent always pauses before UPI / card payment">
+          Safe pay
+        </span>
+      </div>
+      <div id="customCityRow" class="custom-city-row hidden">
+        <input id="customCityInput" type="text" placeholder="Enter city or locality (e.g. Udaipur, Koramangala)…" />
+        <button id="btnApplyCustomCity" class="mini-btn">Set</button>
+      </div>
+      <div id="locLabel" class="loc-subtext">Ready</div>
+    </section>
+
+    <!-- Live Agent Progress Bar (6 steps: City -> Movie -> Screen -> Radius -> Seats -> Review) -->
+    <section id="agentProgress" class="progress-bar hidden" aria-live="polite">
+      <div class="progress-header">
+        <span id="progressStageText" class="progress-title">Agent working…</span>
+        <div class="progress-actions">
+          <button id="btnResumeAgent" class="mini-btn hidden">Resume</button>
+          <button id="btnCancelAgent" class="mini-btn mini-danger">Stop</button>
+        </div>
+      </div>
+      <div class="step-track">
+        <span class="step-dot" data-step="location" title="Set city"></span>
+        <span class="step-dot" data-step="movie" title="Find movie"></span>
+        <span class="step-dot" data-step="format" title="Select screen format"></span>
+        <span class="step-dot" data-step="theatres" title="Filter radius &amp; show"></span>
+        <span class="step-dot" data-step="seats" title="Pick seats"></span>
+        <span class="step-dot" data-step="review" title="Review &amp; pay"></span>
+      </div>
+    </section>
+
+    <!-- Parsed Booking Brief Card (shows Location, Screen Type, Language, Qty, Budget, Radius, Seats) -->
+    <section id="briefCard" class="brief-card hidden">
+      <div class="brief-head">
+        <span class="brief-title">Booking Plan</span>
+        <button id="btnClearBrief" class="link-btn">Clear</button>
+      </div>
+
+      <!-- One-click Screen Format Selector -->
+      <div class="format-strip" id="formatStrip" role="group" aria-label="Screen format selector">
+        <span class="format-strip-label">Screen:</span>
+        <div class="format-pills" id="formatPills"></div>
+      </div>
+
+      <div id="briefChips" class="brief-chips"></div>
+      <div class="brief-cta">
+        <button id="btnLaunchBooking" class="btn-primary">
+          Start Booking
+        </button>
+        <button id="btnLaunchDemo" class="btn-secondary">
+          Run in Demo
+        </button>
+      </div>
+    </section>
+
+    <!-- Chat Thread -->
+    <main id="chatThread" class="chat-thread" aria-live="polite"></main>
+
+    <!-- Voice Status Banner (with live level meter, full transcript, live parsed preview & Analyze button) -->
+    <div id="voiceBanner" class="voice-banner hidden">
+      <div class="voice-top-row">
+        <div class="waveform" id="voiceWaveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="voice-banner-text">
+          <strong id="voiceStateLabel">Listening…</strong>
+          <span id="voiceInterimText">Speak your full request — pause freely</span>
+        </div>
+      </div>
+      <div id="voiceParsedPreview" class="voice-parsed-preview hidden"></div>
+      <div class="voice-banner-actions">
+        <button id="btnAnalyzeVoice" class="mini-btn mini-done" title="Analyze voice command and start booking / checklist">Analyze &amp; Book</button>
+        <button id="btnFinishVoice" class="mini-btn" title="Stop listening and keep text in input box to edit">Edit</button>
+        <button id="btnStopVoice" class="mini-btn mini-danger" title="Discard voice command">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Composer with Voice Command Controls -->
+    <footer class="composer-wrap">
+      <div class="voice-controls-row">
+        <label class="lang-select-wrap" title="Voice recognition language">
+          <span>Voice:</span>
+          <select id="voiceLangSelect" aria-label="Voice recognition language">
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
+            <option value="hi-IN">Hindi / Hinglish</option>
+            <option value="te-IN">Telugu (తెలుగు)</option>
+            <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+            <option value="ml-IN">Malayalam (മലയാളം)</option>
+          </select>
+        </label>
+        <label class="toggle-chip" title="Automatically send when you finish speaking">
+          <input type="checkbox" id="chkAutoSendVoice" />
+          <span>Auto-send voice</span>
+        </label>
+        <button id="btnMicSetup" class="link-btn" title="Fix microphone or location permissions">
+          Permissions
+        </button>
+      </div>
+
+      <div class="composer">
+        <button id="btnMic" class="mic-btn" title="Start voice command (Alt+Shift+V)" aria-label="Start voice command">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Say/type: 2 IMAX 2D tickets of SRK's King in Mumbai under ₹500 within 5km…"
+        ></textarea>
+        <button id="btnSend" class="send-btn" title="Send message" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
