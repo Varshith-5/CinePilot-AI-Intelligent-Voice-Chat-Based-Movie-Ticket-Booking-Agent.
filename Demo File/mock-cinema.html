@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePilot Demo Sandbox — Movie Ticket Booking Simulator</title>
+  <link rel="stylesheet" href="mock-cinema.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>CinePilot Interactive Demo Sandbox</strong> — Simulates BookMyShow / District city selection, screen formats (2D, 3D, IMAX 2D/3D, 4DX, Dolby Atmos), radius filtering &amp; seat selection locally (no real charges).
+  </div>
+
+  <header class="site-header">
+    <div class="site-brand" id="btnHome" role="button" tabindex="0">
+      <span class="site-logo">CineShow</span>
+    </div>
+    <div class="search-wrap">
+      <input id="movieSearchInput" type="search" placeholder="Search for Movies (e.g. King, War 2, Pushpa 2, Interstellar)…" />
+    </div>
+    <div class="city-picker">
+      <label for="demoCitySelect" class="sr-only">Select City</label>
+      <select id="demoCitySelect" aria-label="Select City"></select>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- View 1: Movies Catalog -->
+    <section id="viewMovies" class="view">
+      <h1>Recommended Movies in <span id="catalogCityLabel">Mumbai</span></h1>
+      <div id="movieGrid" class="movie-grid"></div>
+    </section>
+
+    <!-- View 2: Theatres, Screen Formats & Showtimes -->
+    <section id="viewTheatres" class="view hidden">
+      <div class="view-top">
+        <button id="btnBackToMovies" class="back-btn">← All Movies</button>
+        <div>
+          <h1 id="selectedMovieTitle">King</h1>
+          <p id="selectedMovieMeta" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-lbl">Screen:</span>
+          <div id="demoFormatChips" class="chip-row"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-lbl">Language:</span>
+          <div id="demoLangChips" class="chip-row"></div>
+        </div>
+      </div>
+
+      <div id="theatreList" class="theatre-list"></div>
+    </section>
+
+    <!-- View 3: Seat Layout -->
+    <section id="viewSeats" class="view hidden">
+      <div class="view-top">
+        <button id="btnBackToTheatres" class="back-btn">← Theatres</button>
+        <div>
+          <h1 id="seatHeaderTitle">PVR Luxe</h1>
+          <p id="seatHeaderMeta" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="box avail"></i> Available</span>
+        <span><i class="box picked"></i> Selected</span>
+        <span><i class="box booked"></i> Sold</span>
+        <span><i class="box agent-ring"></i> Agent Pick</span>
+      </div>
+
+      <div id="seatMapContainer" class="seat-map"></div>
+
+      <div class="screen-wrap">
+        <div class="screen-bar"></div>
+        <span>SCREEN THIS WAY</span>
+      </div>
+
+      <div class="seat-footer">
+        <div id="seatSelectionSummary">No seats selected yet</div>
+        <button id="btnProceedCheckout" class="cta-btn" disabled>Proceed to Summary</button>
+      </div>
+    </section>
+
+    <!-- View 4: Checkout Summary (Safe Pause) -->
+    <section id="viewCheckout" class="view hidden">
+      <div class="summary-card">
+        <div class="safe-chip">PAUSED SAFELY BEFORE PAYMENT</div>
+        <h1>Booking Summary</h1>
+        <div id="summaryDetails" class="summary-details"></div>
+        <p class="muted">
+          In real mode on BookMyShow / District / PVR INOX / Cinepolis, CinePilot AI stops right here so you verify location, screen format, seats, and pay manually.
+        </p>
+        <div class="summary-actions">
+          <button id="btnSimulateDone" class="cta-btn">Simulate Confirm (No Charge)</button>
+          <button id="btnRestartDemo" class="back-btn">Book Another Movie</button>
+        </div>
+        <div id="demoConfirmMsg" class="confirm-msg hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="agentHud" class="agent-hud hidden"></div>
+
+  <script type="module" src="mock-cinema.js"></script>
+</body>
+</html>
