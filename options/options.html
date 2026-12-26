@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePilot AI — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="head">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>CinePilot AI Settings</h1>
+        <p>Configure default booking apps, radius, voice commands, and optional AI intent parser.</p>
+      </div>
+    </header>
+
+    <form id="settingsForm" class="cards">
+      <!-- Booking Defaults -->
+      <section class="card">
+        <h2>Booking Defaults</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Default Platform</span>
+            <select id="defaultPlatform">
+              <option value="bms">BookMyShow (BMS)</option>
+              <option value="district">District (Zomato)</option>
+              <option value="pvrinox">PVR INOX</option>
+              <option value="cinepolis">Cinepolis</option>
+              <option value="demo">Demo Sandbox</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Fallback City</span>
+            <select id="defaultCity"></select>
+          </label>
+          <label class="field">
+            <span>Default Radius (km)</span>
+            <input id="defaultRadiusKm" type="number" min="1" max="50" step="0.5" />
+          </label>
+        </div>
+
+        <div class="switches">
+          <label class="switch-row">
+            <input type="checkbox" id="autopilotMode" />
+            <div>
+              <strong>Autopilot Mode</strong>
+              <span>Automatically open the site and pick best matching showtime &amp; seats when you say "book".</span>
+            </div>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="confirmBeforeShowtime" />
+            <div>
+              <strong>Always Ask Before Clicking a Showtime</strong>
+              <span>Pause and show ranked theatres inside your radius before opening the seat layout.</span>
+            </div>
+          </label>
+          <div class="safety-box">
+            <strong>Always-On Safety Guardrail:</strong> CinePilot AI always pauses before final checkout / UPI / card payment so you can verify seats and pay yourself. It never bypasses CAPTCHAs or stores payment credentials.
+          </div>
+        </div>
+      </section>
+
+      <!-- Voice Settings -->
+      <section class="card">
+        <h2>Voice &amp; Speech</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Speech Recognition Language</span>
+            <select id="voiceLang">
+              <option value="en-IN">English (India) — en-IN</option>
+              <option value="en-US">English (US) — en-US</option>
+              <option value="hi-IN">Hindi / Hinglish — hi-IN</option>
+              <option value="te-IN">Telugu (తెలుగు) — te-IN</option>
+              <option value="ta-IN">Tamil (தமிழ்) — ta-IN</option>
+              <option value="kn-IN">Kannada (ಕನ್ನಡ) — kn-IN</option>
+              <option value="ml-IN">Malayalam (മലയാളം) — ml-IN</option>
+            </select>
+          </label>
+        </div>
+        <div class="switches">
+          <label class="switch-row">
+            <input type="checkbox" id="autoSpeakReplies" />
+            <div>
+              <strong>Read Agent Replies Aloud (TTS)</strong>
+              <span>Speak confirmations, seat choices, and conflict prompts automatically.</span>
+            </div>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="autoSendVoice" />
+            <div>
+              <strong>Auto-Send Voice Transcript</strong>
+              <span>Immediately send after you finish speaking (turn off to review/edit transcript first).</span>
+            </div>
+          </label>
+        </div>
+        <div class="inline-actions">
+          <button type="button" id="btnOpenPerms" class="btn-secondary">Manage Mic &amp; GPS Permissions</button>
+        </div>
+      </section>
+
+      <!-- Optional LLM -->
+      <section class="card">
+        <h2>Optional AI Intent Parser (BYO API Key)</h2>
+        <p class="card-desc">
+          CinePilot already parses prompts offline with zero API key required. Optionally connect Gemini or any OpenAI-compatible model for fuzzy/conversational Hinglish prompts. Keys stay strictly inside your browser's <code>chrome.storage.local</code>.
+        </p>
+        <div class="grid">
+          <label class="field">
+            <span>AI Provider</span>
+            <select id="llmProvider">
+              <option value="none">Built-in Offline Parser (Free)</option>
+              <option value="gemini">Google Gemini API</option>
+              <option value="openai">OpenAI-Compatible API</option>
+            </select>
+          </label>
+          <label class="field" id="modelField">
+            <span>Model Name</span>
+            <input id="llmModel" type="text" placeholder="gemini-2.5-flash" />
+          </label>
+          <label class="field full" id="baseUrlField">
+            <span>Custom Base URL (OpenAI-compatible only)</span>
+            <input id="llmBaseUrl" type="url" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label class="field full" id="apiKeyField">
+            <span>API Key</span>
+            <input id="llmApiKey" type="password" placeholder="Paste your API key" autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <div class="save-bar">
+        <button type="submit" class="btn-primary">Save Settings</button>
+        <span id="saveStatus" class="status-msg" role="status"></span>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
