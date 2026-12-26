@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "CinePilot AI — Voice & Chat Movie Ticket Agent",
+  "version": "1.0.0",
+  "description": "Book movie tickets on BookMyShow, District (Zomato), PVR INOX, or Cinepolis using chat or voice commands with radius, budget, and smart seat selection.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://in.bookmyshow.com/*",
+    "https://www.district.in/*",
+    "https://district.in/*",
+    "https://www.pvrcinemas.com/*",
+    "https://cinepolisindia.com/*",
+    "https://www.cinepolisindia.com/*",
+    "https://nominatim.openstreetmap.org/*"
+  ],
+  "optional_host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open CinePilot AI Movie Agent",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://in.bookmyshow.com/*",
+        "https://www.district.in/*",
+        "https://district.in/*",
+        "https://www.pvrcinemas.com/*",
+        "https://cinepolisindia.com/*",
+        "https://www.cinepolisindia.com/*"
+      ],
+      "js": [
+        "src/content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/shared/*.js",
+        "src/content/site-adapters.js",
+        "src/content/canvas-seat-selector.js"
+      ],
+      "matches": [
+        "https://in.bookmyshow.com/*",
+        "https://www.district.in/*",
+        "https://district.in/*",
+        "https://www.pvrcinemas.com/*",
+        "https://cinepolisindia.com/*",
+        "https://www.cinepolisindia.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "open-cinepilot": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Open CinePilot AI Movie Booking Agent"
+    },
+    "start-voice-command": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Open CinePilot AI and start listening for a voice command"
+    }
+  }
+}
